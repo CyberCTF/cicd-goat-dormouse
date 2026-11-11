@@ -5,7 +5,8 @@
 # mounts at run time. The artifact server's SSH key IS here (a fixed lab credential, base64). Runs as
 # root so the entrypoint can read the root-only mounted secret; builds run on the controller's own
 # executor (`agent any`), which is where the command injection and the artifact consumption land.
-FROM jenkins/jenkins:lts-jdk21
+# jenkins/jenkins:lts-jdk21, pinned to its multi-arch digest as resolved on 2026-11-11.
+FROM jenkins/jenkins:lts-jdk21@sha256:74401de6a6f92e1afe1b02d1c8e3d0c33f263bfb5275dd8813f9150355f2367b
 
 USER root
 

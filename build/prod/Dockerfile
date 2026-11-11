@@ -4,7 +4,8 @@
 # only, using the FIXED lab public key baked below. The matching private key is a FIXED lab value
 # held as a Jenkins credential on the controller (NOT the per-player flag). A benign reportcov.sh is
 # baked in; the attack replaces it. No challenge flag ever lives here.
-FROM alpine:3.20
+# alpine:3.20, pinned to its multi-arch digest as resolved on 2026-11-11.
+FROM alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
 
 # openssh (meta) brings sshd + scp + the sftp subsystem, so both legacy and modern scp clients work;
 # darkhttpd is a tiny, config-free static file server for the artifact over HTTP.
