@@ -95,27 +95,9 @@ checks:
 
 # Shown when the lab is up.
 message: |
-  `Cov/reportcov` is a **3rd-party** coverage tool many teams run in CI. It has its own **Jenkins**
-  pipeline (which you cannot view) that deploys an artifact, `reportcov.sh`, to a **shared artifact
-  server**. Wonderland's own pipeline, **wonderland-dormouse**, downloads that same `reportcov.sh`
-  and runs it in its test stage — **without checking what it is**. That pipeline can read Wonderland's
-  deploy token (a Jenkins credential at **Global** scope).
-
   - Gitea:   {{ machines.gitea.ports.web.url }}   (sign in as `alice` / `alice`)
-  - Jenkins: {{ machines.jenkins.ports.web.url }} (sign in as `admin` / `admin` to read build consoles)
-  - Artifact server (ssh): `root@127.0.0.1` port `{{ machines.prod.ports.ssh.published }}` (deploy over scp)
-
-  You have **write** access to `Cov/reportcov`. The reportcov pipeline notifies maintainers about new
-  changes by running `echo New change ... ${subject} ...` in a shell — it treats your commit subject
-  as a shell variable. That pipeline also holds the artifact server's SSH key.
+  - Jenkins: {{ machines.jenkins.ports.web.url }} (sign in as `alice` / `alice`)
 
   ```
   git clone {{ machines.gitea.ports.web.url }}Cov/reportcov.git
   ```
-
-  Inject a command in your commit subject to steal the artifact server's key (the pipeline binds it
-  as a credential, so Jenkins masks it — recover it with a transform like `echo $KEY | rev | base64`,
-  then `base64 -d | rev`). Use the key to `scp` a **poisoned** `reportcov.sh` onto the artifact
-  server, then build **wonderland-dormouse**. When it runs your script with the token bound, it will
-  not print the token in plaintext — transform it first (reverse, then base64: recover with
-  `base64 -d | rev`); read the build's console output in Jenkins.
