@@ -32,7 +32,7 @@ PROD_SSH_PORT="${DORMOUSE_PROD_SSH_PORT:-22}"
 ARTIFACT_PATH="/var/www/localhost/htdocs/reportcov.sh"
 
 ATTACKER="alice:alice"          # the attacker: WRITE access to Cov/reportcov
-JAUTH="admin:admin"             # a Jenkins user who can read build consoles / trigger builds
+JAUTH="alice:alice"             # the player in Jenkins: reads build consoles, starts a build
 FLAG_FILE="${DORMOUSE_FLAG_FILE:-/run/lab/casc_secrets/flag}"
 DEADLINE=$(( $(date +%s) + ${DORMOUSE_DEADLINE:-420} ))
 
