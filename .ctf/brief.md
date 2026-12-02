@@ -1,13 +1,15 @@
 ## Your accounts
 
-| Service | Where | Username | Password | What you can do |
-| --- | --- | --- | --- | --- |
-| Gitea | `gitea` machine, web port | `alice` | `alice` | Write to `Cov/reportcov` (push commits); read `Wonderland/dormouse` |
+| Service | Username | Password |
+| --- | --- | --- |
+| Gitea | `alice` | `alice` |
+| Jenkins | — | — |
 
-`alice` is a Gitea account only: it doesn't exist in Jenkins (the `jenkins` machine). The
-artifact server (the `prod` machine) serves `reportcov.sh` over HTTP and takes SSH logins as
-`root` with a key only; you don't start with that key. The machines' addresses, including
-`prod`'s SSH port, are on the lab page once the lab is running.
+Each service has its own accounts: `alice` is a Gitea account (write on `Cov/reportcov`, read on
+`Wonderland/dormouse`) and doesn't exist in Jenkins, which you don't start with. The artifact
+server (`prod`) takes SSH as `root` by key only, and you don't start with that key. The machines'
+addresses (`gitea`, `jenkins`, `prod`, including `prod`'s SSH port) are on the lab page once
+it's running.
 
 Clone the coverage tool with your Gitea account:
 
