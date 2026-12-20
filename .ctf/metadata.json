@@ -5,6 +5,7 @@
   "description": "Wonderland's Jenkins pipeline downloads the reportcov.sh artifact from a shared artifact server and runs it without checking its integrity, with a deploy token bound. With write access to the third-party Cov/reportcov repository, abuse its pipeline's command injection to steal the server's SSH key, replace the artifact, and recover the token (OWASP CICD-SEC-8 and CICD-SEC-9).",
   "category": "cicd",
   "difficulty": 3,
+  "launch_minutes": 5,
   "evidence_kind": "SECRET",
   "capabilities": [
     "artifact-integrity-hijack"
